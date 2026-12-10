@@ -8135,16 +8135,27 @@ table.linea_de_tiempo.alt {
 
 /*#endregion*/
 
-/*#region*/
-//HOJA DE RUTA
+/*#region*///HOJA DE RUTA
+
+.no-overflow:has(.hoja-de-ruta) {
+    overflow: visible;
+}
 
 .hoja-de-ruta {
     font-family: $font-family-condensed;
     font-size: 0.85em;
     line-height: 140%;
 
+    .course-content & {
+        font-size: 1em;
+    }
+
     p {
         margin-bottom: 0.85em;
+    }
+
+    details {
+        margin-bottom: 10px;
     }
 
     h5 {
@@ -8154,32 +8165,33 @@ table.linea_de_tiempo.alt {
         border-bottom: 2px solid var(--color-area) !important;
     }
 
-    .d-flex .col-8 {
+    .how-it-works .col-8 {
         background: $background-2;
         border-radius: 15px;
-        margin-top: 1em;
-        margin-bottom: 1em;
+        margin-block: 1em;
         padding-bottom: 1em;
     }
 
     .circle {
-        padding: 13px 20px;
+        width: 50px;
+        height: 50px;
         border-radius: 50%;
         background-color: var(--color-area);
-        ;
         color: $white;
-        max-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         z-index: 2;
     }
 
     .how-it-works.row .col-2 {
+        position: relative; 
         align-self: stretch;
 
-        &:after {
+        &::after {
             content: "";
             position: absolute;
             border-left: 3px dashed var(--color-area);
-            ;
             z-index: 1;
         }
 
@@ -8189,15 +8201,27 @@ table.linea_de_tiempo.alt {
             top: 50%;
         }
 
-        &.full::after {
-            height: 100%;
-            left: calc(50% - 3px);
+        &.full {
+            &::after {
+                height: 100%;
+                left: calc(50% - 3px);
+            }
+
+            &.left::after {
+                left: 50%;
+            }
         }
 
-        &.top::after {
-            height: 50%;
-            left: 50%;
-            top: 0;
+        &.top {
+            &::after {
+                height: 50%;
+                left: 50%;
+                top: 0;
+            }
+
+            &.right::after {
+                left: calc(50% - 3px);
+            }
         }
     }
 
@@ -8208,8 +8232,9 @@ table.linea_de_tiempo.alt {
         }
 
         hr {
+            border: 0;
             border-top: 3px dashed var(--color-area);
-            ;
+            opacity: 1; 
             margin: 0;
             top: 17px;
             position: relative;
@@ -8222,42 +8247,36 @@ table.linea_de_tiempo.alt {
 
         .corner {
             border: 3px dashed var(--color-area);
-            ;
             width: 100%;
             position: relative;
             border-radius: 15px;
         }
 
-        .top-right {
-            left: 50%;
+        .top-right,
+        .top-left {
             top: -50%;
         }
 
-        .left-bottom {
-            left: -50%;
+        .left-bottom,
+        .right-bottom {
             top: calc(50% - 3px);
         }
 
-        .top-left {
-            left: -50%;
-            top: -50%;
-        }
-
+        .top-right,
         .right-bottom {
             left: 50%;
-            top: calc(50% - 3px);
+        }
+
+        .left-bottom,
+        .top-left {
+            left: -50%;
         }
     }
 }
 
-.no-overflow:has(.hoja-de-ruta) {
-    overflow: visible;
-}
-
 /*#endregion*/
 
-/*#region*/
-//html blocks
+/*#region*///html blocks
 
 .tiny_htmlblock {
     margin: 0;
